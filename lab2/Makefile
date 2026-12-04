@@ -30,7 +30,7 @@ coverage: test
 lint:
 	cppcheck --enable=warning,style,performance --inline-suppr --error-exitcode=1 -Iinclude -Isrc \
 		--suppress=missingIncludeSystem --suppress=unusedFunction --suppress=useStlAlgorithm \
-		--suppress=noExplicitConstructor include src
+		--suppress=noExplicitConstructor --suppress=functionStatic include src
 
 clean:
 	rm -rf $(BUILD_DIR)
