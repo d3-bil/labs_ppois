@@ -1,0 +1,49 @@
+name: Lab 2 CI/CD
+
+on:
+  push:
+    branches: [ main, feat/lab2 ]
+    paths:
+      - 'lab2/**'
+      - '.github/workflows/lab2.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'lab2/**'
+      - '.github/workflows/lab2.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-test-lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ make cppcheck gcovr
+
+      - name: Run static analysis (cppcheck)
+        working-directory: lab2
+        run: make lint
+
+      - name: Build and run tests with coverage (>90%)
+        working-directory: lab2
+        run: make coverage
+
+      - name: Build release binary
+        working-directory: lab2
+        run: make build
+
+      - name: Publish Release artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: lab2-v1.0
+          name: Lab 2 Construction CLI
+          files: lab2/build/construction_cli

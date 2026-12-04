@@ -1,0 +1,15 @@
+# Сборка и бинарники
+build/
+*.o
+*.out
+*.exe
+
+# Покрытие кода
+*.gcno
+*.gcda
+*.gcov
+
+# IDE и система
+.vscode/
+.idea/
+.DS_Store
