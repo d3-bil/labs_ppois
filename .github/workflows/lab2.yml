@@ -2,12 +2,12 @@ name: Lab 2 CI/CD
 
 on:
   push:
-    branches: [ main, feat/lab2 ]
+    branches: [ "main", "feat/*" ]
     paths:
       - 'lab2/**'
       - '.github/workflows/lab2.yml'
   pull_request:
-    branches: [ main ]
+    branches: [ "main" ]
     paths:
       - 'lab2/**'
       - '.github/workflows/lab2.yml'
@@ -41,9 +41,9 @@ jobs:
         run: make build
 
       - name: Publish Release artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: lab2-v1.0
-          name: Lab 2 Construction CLI
+          tag_name: lab2-v${{ github.run_number }}
+          name: Lab 2 Release #${{ github.run_number }}
           files: lab2/build/construction_cli
