@@ -39,7 +39,7 @@ jobs:
 
       - name: Check test coverage (> 90%)
         run: |
-          gcovr --root . build --filter "lab1/src/" --exclude "lab1/src/CliMenu.cpp" \
+          gcovr --root . build/CMakeFiles/lab1_core.dir --filter "lab1/src/" --exclude "lab1/src/CliMenu.cpp" \
             --exclude "lab1/src/main.cpp" --fail-under-line 90 --print-summary
 
       - name: Generate Doxygen documentation
