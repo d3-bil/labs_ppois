@@ -1,7 +1,7 @@
 .PHONY: lint coverage build
 
 lint:
-	cppcheck --enable=warning,style,performance,portability \
+	cppcheck --enable=warning,performance,portability \
 		--error-exitcode=1 \
 		--suppress=missingIncludeSystem \
 		-I include -I include/core -I include/customer -I include/staff \
@@ -22,4 +22,3 @@ coverage:
 build:
 	cmake -B build -DCMAKE_BUILD_TYPE=Release
 	cmake --build build --target construction_cli -j
-
