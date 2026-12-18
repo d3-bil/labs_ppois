@@ -47,3 +47,7 @@ jobs:
           tag_name: lab2-v${{ github.run_number }}
           name: Lab 2 Release #${{ github.run_number }}
           files: lab2/build/construction_cli
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ make cppcheck gcovr
