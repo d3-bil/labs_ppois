@@ -1,15 +1,29 @@
 # Сборка и бинарники
 build/
+out/
+cmake-build-*/
 *.o
+*.obj
 *.out
+*.a
+*.so
+*.dylib
 *.exe
+lab1_cli
+lab1_tests
 
 # Покрытие кода
 *.gcno
 *.gcda
 *.gcov
+coverage/
+coverage.info
+
+# Документация
+lab1/docs/html/
+lab1/docs/latex/
 
 # IDE и система
 .vscode/
 .idea/
-.DS_Store
+*.swp
